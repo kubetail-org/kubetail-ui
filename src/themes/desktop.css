@@ -1,0 +1,81 @@
+/**
+ * Kubetail Desktop theme
+ *
+ * Mirrors the Figma library's `Theme` modes "Kubetail Desktop Light" (`:root`)
+ * and "Kubetail Desktop Dark" (`.dark`). Import it after `@kubetail/ui`; it
+ * overrides the default theme's variables. Hex comments are the Figma values.
+ *
+ * Fonts are the app's choice, as in the default theme. The Figma modes use
+ * Roboto Flex (sans) and Roboto Mono (mono); see the README.
+ */
+
+:root,
+.light {
+  --background: oklch(1 0 0); /* #ffffff */
+  --foreground: oklch(0.2627 0.0231 259.3411); /* #1e2530 */
+  --card: oklch(0.9785 0.0045 258.3245); /* #f6f8fb */
+  --card-foreground: oklch(0.2627 0.0231 259.3411); /* #1e2530 */
+  --popover: oklch(0.9879 0.0029 264.5422); /* #fafbfd */
+  --popover-foreground: oklch(0.2627 0.0231 259.3411); /* #1e2530 */
+  --primary: oklch(0.563 0.194 262.62); /* #326ce5 */
+  --primary-foreground: oklch(1 0 0); /* #ffffff */
+  --secondary: oklch(0.9478 0.0091 258.336); /* #eaeef4 */
+  --secondary-foreground: oklch(0.4132 0.0304 257.6807); /* #414c5c */
+  --muted: oklch(0.9478 0.0091 258.336); /* #eaeef4 */
+  --muted-foreground: oklch(0.5111 0.0317 260.2573); /* #5c6779 */
+  --accent: var(--color-blue-100);
+  --accent-foreground: oklch(0.3791 0.1378 265.5222); /* #1e3a8a */
+  --destructive: oklch(0.568 0.2002 26.4057); /* #d32f2f */
+  --destructive-foreground: oklch(1 0 0); /* #ffffff */
+  --border: oklch(0.9104 0.0156 257.1995); /* #dbe2ec */
+  --input: oklch(0.6639 0.0201 258.3654); /* #8c94a0 */
+  --ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+  --chart-1: oklch(0.8098 0.0994 250.0063); /* #8fc6ff */
+  --chart-2: oklch(0.6162 0.2083 259.2354); /* #297eff */
+  --chart-3: oklch(0.5465 0.2455 262.8657); /* #155dfc */
+  --chart-4: oklch(0.4878 0.2432 264.4045); /* #1447e6 */
+  --chart-5: oklch(0.4242 0.1982 265.4989); /* #193cb8 */
+  --sidebar: oklch(0.9822 0.0041 271.3701); /* #f8f9fc */
+  --sidebar-foreground: oklch(0.4132 0.0304 257.6807); /* #414c5c */
+  --sidebar-primary: oklch(0.563 0.194 262.62); /* #326ce5 */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff */
+  --sidebar-accent: oklch(0.9265 0.0292 264.4226); /* #dde7fb */
+  --sidebar-accent-foreground: oklch(0.3791 0.1378 265.5222); /* #1e3a8a */
+  --sidebar-border: oklch(0.87 0.0205 257.4768); /* #ccd5e2 */
+  --sidebar-ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+}
+
+.dark {
+  --background: oklch(0.2042 0.0129 264.2349); /* #14171d */
+  --foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
+  --card: oklch(0.243 0.0164 264.2036); /* #1c2028 */
+  --card-foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
+  --popover: oklch(0.2255 0.0149 261.6311); /* #181c23 */
+  --popover-foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
+  --primary: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+  --primary-foreground: oklch(1 0 0); /* #ffffff */
+  --secondary: oklch(0.3081 0.0216 262.5373); /* #2a303b */
+  --secondary-foreground: oklch(0.7393 0.0221 261.7537); /* #a3abb9 */
+  --muted: oklch(0.3081 0.0216 262.5373); /* #2a303b */
+  --muted-foreground: oklch(0.6785 0.0221 264.4172); /* #9198a6 */
+  --accent: oklch(0.3791 0.1378 265.5222); /* #1e3a8a */
+  --accent-foreground: oklch(0.8823 0.0571 254.1284); /* #bfdbfe */
+  --destructive: oklch(0.7106 0.1661 22.2162); /* #f87171 */
+  --destructive-foreground: oklch(1 0 0); /* #ffffff */
+  --border: oklch(0.3196 0.0236 261.1833); /* #2c333f */
+  --input: oklch(0.5054 0.0224 262.9167); /* #5e6572 */
+  --ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+  --chart-1: oklch(0.8098 0.0994 250.0063); /* #8fc6ff */
+  --chart-2: oklch(0.6162 0.2083 259.2354); /* #297eff */
+  --chart-3: oklch(0.5465 0.2455 262.8657); /* #155dfc */
+  --chart-4: oklch(0.4878 0.2432 264.4045); /* #1447e6 */
+  --chart-5: oklch(0.4242 0.1982 265.4989); /* #193cb8 */
+  --sidebar: oklch(0.243 0.0164 264.2036); /* #1c2028 */
+  --sidebar-foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
+  --sidebar-primary: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+  --sidebar-primary-foreground: oklch(1 0 0); /* #ffffff */
+  --sidebar-accent: oklch(0.3547 0.0813 263.5482); /* #253a66 */
+  --sidebar-accent-foreground: oklch(0.902 0.0442 270.0092); /* #d3defd */
+  --sidebar-border: oklch(0.358 0.0251 260.0898); /* #353d4a */
+  --sidebar-ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
+}
