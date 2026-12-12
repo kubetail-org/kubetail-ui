@@ -56,6 +56,10 @@ export default defineConfig({
               dest: 'dist',
               rename: 'index.css',
             },
+            {
+              src: 'src/themes/*.css',
+              dest: 'dist/themes',
+            },
           ],
           // ensure it runs after everything is written
           hook: 'writeBundle',

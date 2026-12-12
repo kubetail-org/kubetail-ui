@@ -60,3 +60,21 @@ pnpm add @kubetail/ui
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```
+
+3. (Optional) Use the Kubetail Desktop theme
+
+Import it after `@kubetail/ui`. It replaces the default Light and Dark colors:
+
+```css
+@import '@kubetail/ui';
+@import '@kubetail/ui/themes/desktop.css';
+```
+
+The theme sets no fonts; your app loads and sets them. To match the design, use Roboto Flex and Roboto Mono, for example with `@fontsource-variable/roboto-flex` and `@fontsource-variable/roboto-mono`:
+
+```css
+@theme {
+  --font-sans: 'Roboto Flex Variable', sans-serif;
+  --font-mono: 'Roboto Mono Variable', monospace;
+}
+```

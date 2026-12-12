@@ -20,6 +20,7 @@ How the [kubetail-ui Figma library](https://www.figma.com/design/KoHFVSSKfENrqPi
 ## Tokens
 
 - **The library's `Theme` collection mirrors `src/index.css`**: its _Light_ mode is `:root`, its _Dark_ mode is `.dark`. Kubetail's files use these two modes.
+- **_Kubetail Desktop Light_ and _Kubetail Desktop Dark_ mirror `src/themes/desktop.css`**: its `:root` and `.dark` blocks, with each color's Figma hex in a comment. Their `font/sans` and `font/mono` (Roboto Flex, Roboto Mono) have no counterpart in the file: the app sets its fonts, as the README shows.
 - **No `Theme` variable carries alpha.** A translucent color in the code is a paint at reduced opacity; see [Translucent colors](#translucent-colors).
 - **A color changed in `src/index.css` is changed by hand** in the matching mode.
 
@@ -51,7 +52,7 @@ The plugin API reports a bound variable's own alpha as the paint's opacity. Read
 ## Kstack's modes
 
 - **`Theme`'s _Kstack Light_ and _Kstack Dark_ modes are Kstack's**, as is the `font/sans` variable the library's sans text styles are bound to. `font/sans` is Inter in _Light_ and _Dark_, and Roboto Flex in Kstack's.
-- **Kubetail's files use _Light_ and _Dark_.**
+- **Kubetail's files use _Light_ and _Dark_, or the _Kubetail Desktop_ modes.**
 - **An edit to `Theme` keeps the Kstack modes.** Don't delete or rename them, and give a new variable a value in them too. Kstack's own side is in [its `docs/figma.md`](https://github.com/kstackhq/kstack/blob/main/docs/figma.md#tokens).
 
 ## Syncing
