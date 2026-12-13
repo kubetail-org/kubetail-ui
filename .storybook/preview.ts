@@ -2,6 +2,8 @@ import { withThemeByClassName } from '@storybook/addon-themes';
 import type { Preview } from '@storybook/react-vite';
 
 import '../tailwind.css';
+// The Kubetail Desktop theme, imported after the default as an app would.
+import '../src/themes/desktop.css';
 import 'unfonts.css';
 import colors from 'tailwindcss/colors';
 
