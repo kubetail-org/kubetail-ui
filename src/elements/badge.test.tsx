@@ -18,14 +18,16 @@ describe('Badge', () => {
   });
 
   it('renders variants properly', () => {
-    ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'].forEach((variant) => {
-      const { asFragment, getByText, unmount } = render(
-        <Badge variant={variant as BadgeVariantProps['variant']}>{variant}</Badge>,
-      );
-      expect(getByText(variant)).toHaveAttribute('data-variant', variant);
-      expect(asFragment()).toMatchSnapshot();
-      unmount();
-    });
+    ['default', 'secondary', 'destructive', 'success', 'warning', 'info', 'outline', 'ghost', 'link'].forEach(
+      (variant) => {
+        const { asFragment, getByText, unmount } = render(
+          <Badge variant={variant as BadgeVariantProps['variant']}>{variant}</Badge>,
+        );
+        expect(getByText(variant)).toHaveAttribute('data-variant', variant);
+        expect(asFragment()).toMatchSnapshot();
+        unmount();
+      },
+    );
   });
 
   it('appends custom className', () => {

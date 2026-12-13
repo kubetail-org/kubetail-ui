@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowUpRightIcon, BadgeCheckIcon, CircleAlertIcon } from 'lucide-react';
+import { ArrowUpRightIcon, BadgeCheckIcon, CircleAlertIcon, InfoIcon, TriangleAlertIcon } from 'lucide-react';
 
 import { Badge, type BadgeVariantProps } from '@/elements/badge';
 
@@ -31,7 +31,7 @@ Mark an icon with \`data-icon="inline-start"\` or \`data-icon="inline-end"\` to 
     children: { control: 'text' },
     variant: {
       control: 'select',
-      options: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'],
+      options: ['default', 'secondary', 'destructive', 'success', 'warning', 'info', 'outline', 'ghost', 'link'],
     },
   },
 } satisfies Meta<typeof Badge>;
@@ -50,6 +50,18 @@ export const Destructive: Story = {
   args: { variant: 'destructive' },
 };
 
+export const Success: Story = {
+  args: { variant: 'success' },
+};
+
+export const Warning: Story = {
+  args: { variant: 'warning' },
+};
+
+export const Info: Story = {
+  args: { variant: 'info' },
+};
+
 export const Outline: Story = {
   args: { variant: 'outline' },
 };
@@ -66,6 +78,9 @@ const variants: NonNullable<BadgeVariantProps['variant']>[] = [
   'default',
   'secondary',
   'destructive',
+  'success',
+  'warning',
+  'info',
   'outline',
   'ghost',
   'link',
@@ -90,9 +105,21 @@ export function WithIcon() {
         <BadgeCheckIcon data-icon="inline-start" />
         Running
       </Badge>
+      <Badge variant="success">
+        <BadgeCheckIcon data-icon="inline-start" />
+        Healthy
+      </Badge>
+      <Badge variant="warning">
+        <TriangleAlertIcon data-icon="inline-start" />
+        Pending
+      </Badge>
       <Badge variant="destructive">
         <CircleAlertIcon data-icon="inline-start" />
         CrashLoopBackOff
+      </Badge>
+      <Badge variant="info">
+        <InfoIcon data-icon="inline-start" />
+        Update available
       </Badge>
     </div>
   );
