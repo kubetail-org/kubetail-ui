@@ -61,10 +61,11 @@ Add a row to the index below in the same commit.
 
 ## Index
 
-| Date       | ADR                                                                                                  | Scope   | Status   |
-| ---------- | ---------------------------------------------------------------------------------------------------- | ------- | -------- |
-| 2026-11-08 | [Record architecture decisions](2026-11-08-record-architecture-decisions.md)                         | repo    | Accepted |
-| 2026-11-08 | [Generate Storybook docs with react-docgen](2026-11-08-generate-storybook-docs-with-react-docgen.md) | build   | Accepted |
-| 2026-11-08 | [Wait a week before installing a release](2026-11-08-wait-a-week-before-installing-a-release.md)     | repo    | Accepted |
-| 2026-11-17 | [Give text sizes fixed line heights](2026-11-17-give-text-sizes-fixed-line-heights.md)               | styling | Accepted |
-| 2026-12-12 | [Ship themes as opt-in CSS overrides](2026-12-12-ship-themes-as-opt-in-css-overrides.md)             | styling | Accepted |
+| Date       | ADR                                                                                                                | Scope   | Status   |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ | ------- | -------- |
+| 2026-11-08 | [Record architecture decisions](2026-11-08-record-architecture-decisions.md)                                       | repo    | Accepted |
+| 2026-11-08 | [Generate Storybook docs with react-docgen](2026-11-08-generate-storybook-docs-with-react-docgen.md)               | build   | Accepted |
+| 2026-11-08 | [Wait a week before installing a release](2026-11-08-wait-a-week-before-installing-a-release.md)                   | repo    | Accepted |
+| 2026-11-17 | [Give text sizes fixed line heights](2026-11-17-give-text-sizes-fixed-line-heights.md)                             | styling | Accepted |
+| 2026-12-12 | [Ship themes as opt-in CSS overrides](2026-12-12-ship-themes-as-opt-in-css-overrides.md)                           | styling | Accepted |
+| 2026-12-14 | [Tint status colors by mixing with the background](2026-12-14-tint-status-colors-by-mixing-with-the-background.md) | styling | Accepted |

@@ -131,6 +131,22 @@
 }
 
 /**
+ * Tints: `bg-tint-<color>/NN` and `border-tint-<color>/NN` mix NN% of a
+ * color token into the page background. They read like `bg-<color>/NN`, but
+ * the result is opaque, so a tint looks the same on any surface.
+ */
+
+@utility bg-tint-* {
+  background-color: color-mix(in oklab, --value(--color-*) 10%, var(--background));
+  background-color: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), var(--background));
+}
+
+@utility border-tint-* {
+  border-color: color-mix(in oklab, --value(--color-*) 30%, var(--background));
+  border-color: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), var(--background));
+}
+
+/**
  * Custom theme
  */
 

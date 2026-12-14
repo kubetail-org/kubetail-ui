@@ -28,15 +28,17 @@ How the [kubetail-ui Figma library](https://www.figma.com/design/KoHFVSSKfENrqPi
 
 Each Tailwind form has one Figma encoding:
 
-| Tailwind                                                                     | Figma                                                             |
-| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `<token>/NN` on a theme token, such as `ring-foreground/10` or `bg-muted/50` | The paint is bound to the token's variable, at NN% paint opacity. |
-| `opacity-NN`                                                                 | Layer opacity.                                                    |
+| Tailwind                                                                     | Figma                                                                                |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `<token>/NN` on a theme token, such as `ring-foreground/10` or `bg-muted/50` | The paint is bound to the token's variable, at NN% paint opacity.                    |
+| `opacity-NN`                                                                 | Layer opacity.                                                                       |
+| `bg-tint-<token>/NN`, `border-tint-<token>/NN`                               | The token's hex at NN% mixed into the mode's `background`, written as a solid paint. |
 
 Back to code:
 
 - A paint bound to a variable, below 100%, is the variable's class with `/NN`: `color/muted` at 50% is `bg-muted/50`.
 - Layer opacity is `opacity-NN`.
+- A solid fill or stroke on a status badge is a tint: `bg-tint-<token>/NN` or `border-tint-<token>/NN`, with NN from the component's code.
 
 The plugin API reports a bound variable's own alpha as the paint's opacity. Read the variable's value to tell the two apart: since no `Theme` variable carries alpha, opacity on a paint bound to one is the `/NN`.
 
