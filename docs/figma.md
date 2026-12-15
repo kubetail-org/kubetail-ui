@@ -50,7 +50,7 @@ The plugin API reports a bound variable's own alpha as the paint's opacity. Read
 - **Each status tone has two tint variables in `Theme`:** `tint/<tone>/fill` and `tint/<tone>/border`, for `destructive`, `success`, `warning` and `info`. They are opaque, so they carry no alpha.
 - **Each mode holds the mix the badge uses in it:** the tone mixed into the mode's `background` in oklab, at the light amounts (`/8` fill, `/30` border) in the light modes and the dark amounts (`/20`, `/35`) in the dark ones. A badge bound to them is right in every mode.
 - **Their WEB code syntax is the classes,** such as `border-tint-info/30 dark:border-tint-info/35`, since no CSS variable exists for a tint.
-- **A tint is recomputed by hand** when its tone, the mode's `background` or the badge's amounts change: `color-mix(in oklab, <tone> NN%, <background>)`, converted to hex.
+- **A tint is recomputed by hand** when its tone, the mode's `background` or the badge's amounts change: `oklch(from <tone> calc(B + (l - B) * NN%) calc(c * NN%) h)`, where `B` is the background's oklch lightness (`--tint-base-l`), converted to hex.
 - **A new amount or role gets its own variable,** such as `tint/<tone>/hover` for the dark hover (`/24`). The library doesn't draw hover yet.
 
 ## Icons
