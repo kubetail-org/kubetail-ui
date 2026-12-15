@@ -13,6 +13,7 @@
 .light {
   --background: oklch(1 0 0); /* #ffffff */
   --tint-base-l: 1;
+  --tint-chroma: 2.25;
   --foreground: oklch(0.2627 0.0231 259.3411); /* #1e2530 */
   --card: oklch(0.9785 0.0045 258.3245); /* #f6f8fb */
   --card-foreground: oklch(0.2627 0.0231 259.3411); /* #1e2530 */
@@ -52,6 +53,7 @@
 .dark {
   --background: oklch(0.2042 0.0129 264.2349); /* #14171d */
   --tint-base-l: 0.2042;
+  --tint-chroma: 1;
   --foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
   --card: oklch(0.243 0.0164 264.2036); /* #1c2028 */
   --card-foreground: oklch(0.8311 0.0154 260.7277); /* #c2c8d2 */
