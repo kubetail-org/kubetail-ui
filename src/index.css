@@ -6,7 +6,7 @@
 .light {
   --background: oklch(1 0 0);
   --tint-base-l: 1; /* --background's lightness, for the tints */
-  --tint-chroma: 2.25; /* scales a tint's chroma, so a pale fill keeps its color */
+  --tint-chroma: 3.5; /* scales a tint's chroma, so a pale fill keeps its color */
   --foreground: oklch(0.3211 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
@@ -44,7 +44,7 @@
 .dark {
   --background: oklch(0.2046 0 0);
   --tint-base-l: 0.2046;
-  --tint-chroma: 1;
+  --tint-chroma: 2;
   --foreground: oklch(0.9219 0 0);
   --card: oklch(0.2686 0 0);
   --card-foreground: oklch(0.9219 0 0);
