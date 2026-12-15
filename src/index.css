@@ -5,6 +5,8 @@
 :root,
 .light {
   --background: oklch(1 0 0);
+  --tint-base-l: 1; /* --background's lightness, for the tints */
+  --tint-chroma: 3.5; /* scales a tint's chroma, so a pale fill keeps its color */
   --foreground: oklch(0.3211 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.3211 0 0);
@@ -41,6 +43,8 @@
 
 .dark {
   --background: oklch(0.2046 0 0);
+  --tint-base-l: 0.2046;
+  --tint-chroma: 2;
   --foreground: oklch(0.9219 0 0);
   --card: oklch(0.2686 0 0);
   --card-foreground: oklch(0.9219 0 0);
@@ -131,19 +135,23 @@
 }
 
 /**
- * Tints: `bg-tint-<color>/NN` and `border-tint-<color>/NN` mix NN% of a
- * color token into the page background. They read like `bg-<color>/NN`, but
- * the result is opaque, so a tint looks the same on any surface.
+ * Tints: `bg-tint-<color>/NN` and `border-tint-<color>/NN` move NN% of the way
+ * from the page background to a color token, in lightness and chroma, and keep
+ * the color's own hue. They read like `bg-<color>/NN`, but the result is
+ * opaque, so a tint looks the same on any surface. A relative color can't read
+ * another color's lightness, so each theme states its background's as
+ * `--tint-base-l`. `--tint-chroma` scales the chroma alone: it brightens a
+ * pale fill without darkening it, so the text on it keeps its contrast.
  */
 
 @utility bg-tint-* {
-  background-color: color-mix(in oklab, --value(--color-*) 10%, var(--background));
-  background-color: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), var(--background));
+  background-color: oklch(from --value(--color-*) calc(var(--tint-base-l) + (l - var(--tint-base-l)) * 0.1) calc(c * 0.1 * var(--tint-chroma)) h);
+  background-color: oklch(from --value(--color-*) calc(var(--tint-base-l) + (l - var(--tint-base-l)) * --modifier(integer) * 0.01) calc(c * --modifier(integer) * 0.01 * var(--tint-chroma)) h);
 }
 
 @utility border-tint-* {
-  border-color: color-mix(in oklab, --value(--color-*) 30%, var(--background));
-  border-color: color-mix(in oklab, --value(--color-*) calc(--modifier(integer) * 1%), var(--background));
+  border-color: oklch(from --value(--color-*) calc(var(--tint-base-l) + (l - var(--tint-base-l)) * 0.3) calc(c * 0.3 * var(--tint-chroma)) h);
+  border-color: oklch(from --value(--color-*) calc(var(--tint-base-l) + (l - var(--tint-base-l)) * --modifier(integer) * 0.01) calc(c * --modifier(integer) * 0.01 * var(--tint-chroma)) h);
 }
 
 /**
