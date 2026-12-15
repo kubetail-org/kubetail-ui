@@ -24,34 +24,33 @@ How the [kubetail-ui Figma library](https://www.figma.com/design/KoHFVSSKfENrqPi
 - **No `Theme` variable carries alpha.** A translucent color in the code is a paint at reduced opacity; see [Translucent colors](#translucent-colors).
 - **A color changed in `src/index.css` is changed by hand** in the matching mode.
 - **`color/success`, `color/warning` and `color/info` hold `src/themes/desktop.css`'s values in every mode.** `src/index.css` maps them to Tailwind colors but its `:root` and `.dark` don't define them, so _Light_, _Dark_ and the Kstack modes borrow the desktop theme's.
-- **`tint/<tone>/fill` and `tint/<tone>/border` are the only `Theme` variables without a CSS variable.** See [Tints](#tints).
+- **`tint/<tone>/fill` and `tint/<tone>/border` mirror the CSS variables `--<tone>-fill` and `--<tone>-border`.** See [Tints](#tints).
 
 ## Translucent colors
 
 Each Tailwind form has one Figma encoding:
 
-| Tailwind                                                                     | Figma                                                                                               |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `<token>/NN` on a theme token, such as `ring-foreground/10` or `bg-muted/50` | The paint is bound to the token's variable, at NN% paint opacity.                                   |
-| `opacity-NN`                                                                 | Layer opacity.                                                                                      |
-| `bg-tint-<token>/NN`, `border-tint-<token>/NN`                               | The paint is bound to a `tint/<token>/fill` or `tint/<token>/border` variable; see [Tints](#tints). |
+| Tailwind                                                                     | Figma                                                             |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `<token>/NN` on a theme token, such as `ring-foreground/10` or `bg-muted/50` | The paint is bound to the token's variable, at NN% paint opacity. |
+| `opacity-NN`                                                                 | Layer opacity.                                                    |
 
 Back to code:
 
 - A paint bound to a variable, below 100%, is the variable's class with `/NN`: `color/muted` at 50% is `bg-muted/50`.
 - Layer opacity is `opacity-NN`.
-- A paint bound to a `tint/` variable is the pair of classes in the variable's code syntax, such as `bg-tint-success/8 dark:bg-tint-success/20`.
 
 The plugin API reports a bound variable's own alpha as the paint's opacity. Read the variable's value to tell the two apart: since no `Theme` variable carries alpha, opacity on a paint bound to one is the `/NN`.
 
 ## Tints
 
-- **Tints are variables, not solid paints.** A tint depends on its tone and the background, which differ in each mode, and the badge uses different amounts in light and dark; a solid paint would be right in one mode only.
-- **Each status tone has two tint variables in `Theme`:** `tint/<tone>/fill` and `tint/<tone>/border`, for `destructive`, `success`, `warning` and `info`. They are opaque, so they carry no alpha.
-- **Each mode holds the mix the badge uses in it:** the tone mixed into the mode's `background` in oklab, at the light amounts (`/8` fill, `/30` border) in the light modes and the dark amounts (`/20`, `/35`) in the dark ones. A badge bound to them is right in every mode.
-- **Their WEB code syntax is the classes,** such as `border-tint-info/30 dark:border-tint-info/35`, since no CSS variable exists for a tint.
-- **A tint is recomputed by hand** when its tone, the mode's `background` or the badge's amounts change: `color-mix(in oklab, <tone> NN%, <background>)`, converted to hex.
-- **A new amount or role gets its own variable,** such as `tint/<tone>/hover` for the dark hover (`/24`). The library doesn't draw hover yet.
+- **A tint is an opaque, paler or darker version of a status tone**, for a badge's fill and border. Each mode sets its own, so a tint is a variable, not a solid paint.
+- **The code defines them as CSS variables in each theme's `:root` and `.dark`:** `--<tone>-fill`, `--<tone>-fill-hover` and `--<tone>-border`, for `destructive`, `success`, `warning` and `info`. Each is `oklch(from var(--<tone>) L calc(c * K) h)`: a fixed lightness and a share of the tone's chroma, with the tone's hue.
+- **`src/index.css` defines only the destructive tints,** since its `:root` and `.dark` define no other status tone. As with `color/success`, the `success`, `warning` and `info` tints in _Light_, _Dark_ and the Kstack modes hold the desktop theme's values.
+- **`Theme` mirrors them as `tint/<tone>/fill` and `tint/<tone>/border`.** Each mode holds the hex the CSS variable renders to in that mode. `src/themes/desktop.css` gives each light tint's hex in a comment.
+- **Their WEB code syntax is the class that reads the CSS variable,** such as `bg-(--info-fill)` or `border-(--info-border)`. The badge uses no `dark:` class for them: the variable changes with the mode.
+- **A tint is recomputed by hand** when its tone or its `L` and `K` change: render the CSS variable in the mode and convert it to hex. A tint near the edge of sRGB takes a smaller `K` instead of being clipped, as the light destructive and info tints do; the comment in `src/themes/desktop.css` says so.
+- **A new role gets its own variable on both sides,** such as `tint/<tone>/hover` for `--<tone>-fill-hover`. The library doesn't draw hover yet.
 
 ## Icons
 

@@ -30,6 +30,20 @@
   --success: oklch(0.5242 0.1657 144.8327); /* #00811f */
   --warning: oklch(0.5443 0.1128 79.8641); /* #926700 */
   --info: oklch(0.4882 0.2172 264.3763); /* #1d4ed8 */
+  /* Status fills and borders: a fixed lightness and a share of the tone's chroma. Destructive and
+     info use the most chroma sRGB holds at that lightness, so refit them when the tone changes. */
+  --destructive-fill: oklch(from var(--destructive) 0.97 calc(c * 0.07) h); /* #fef2f0 */
+  --destructive-fill-hover: oklch(from var(--destructive) 0.93 calc(c * 0.175) h); /* #fee0dc */
+  --destructive-border: oklch(from var(--destructive) 0.86 calc(c * 0.39) h); /* #ffbfb7 */
+  --success-fill: oklch(from var(--success) 0.97 calc(c * 0.18) h); /* #e9fbe9 */
+  --success-fill-hover: oklch(from var(--success) 0.93 calc(c * 0.3) h); /* #d4f1d4 */
+  --success-border: oklch(from var(--success) 0.86 calc(c * 0.45) h); /* #b3dfb3 */
+  --warning-fill: oklch(from var(--warning) 0.97 calc(c * 0.18) h); /* #fcf4e6 */
+  --warning-fill-hover: oklch(from var(--warning) 0.93 calc(c * 0.3) h); /* #f4e6cf */
+  --warning-border: oklch(from var(--warning) 0.86 calc(c * 0.45) h); /* #e3ceac */
+  --info-fill: oklch(from var(--info) 0.97 calc(c * 0.055) h); /* #f1f5fe */
+  --info-fill-hover: oklch(from var(--info) 0.93 calc(c * 0.14) h); /* #dee8fd */
+  --info-border: oklch(from var(--info) 0.86 calc(c * 0.305) h); /* #bbd1fe */
   --border: oklch(0.9104 0.0156 257.1995); /* #dbe2ec */
   --input: oklch(0.6639 0.0201 258.3654); /* #8c94a0 */
   --ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
@@ -68,6 +82,18 @@
   --success: oklch(0.7717 0.1893 145.0172); /* #57d362 */
   --warning: oklch(0.8369 0.1644 84.4286); /* #fbbf24 */
   --info: oklch(0.7137 0.1434 254.624); /* #60a5fa */
+  --destructive-fill: oklch(from var(--destructive) 0.305 calc(c * 0.4) h);
+  --destructive-fill-hover: oklch(from var(--destructive) 0.326 calc(c * 0.48) h);
+  --destructive-border: oklch(from var(--destructive) 0.381 calc(c * 0.7) h);
+  --success-fill: oklch(from var(--success) 0.318 calc(c * 0.4) h);
+  --success-fill-hover: oklch(from var(--success) 0.34 calc(c * 0.48) h);
+  --success-border: oklch(from var(--success) 0.403 calc(c * 0.7) h);
+  --warning-fill: oklch(from var(--warning) 0.331 calc(c * 0.4) h);
+  --warning-fill-hover: oklch(from var(--warning) 0.356 calc(c * 0.48) h);
+  --warning-border: oklch(from var(--warning) 0.426 calc(c * 0.7) h);
+  --info-fill: oklch(from var(--info) 0.306 calc(c * 0.4) h);
+  --info-fill-hover: oklch(from var(--info) 0.326 calc(c * 0.48) h);
+  --info-border: oklch(from var(--info) 0.383 calc(c * 0.7) h);
   --border: oklch(0.3196 0.0236 261.1833); /* #2c333f */
   --input: oklch(0.5054 0.0224 262.9167); /* #5e6572 */
   --ring: oklch(0.6231 0.188 259.8145); /* #3b82f6 */
