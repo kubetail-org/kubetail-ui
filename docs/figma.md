@@ -23,8 +23,7 @@ How the [kubetail-ui Figma library](https://www.figma.com/design/KoHFVSSKfENrqPi
 - **_Kubetail Desktop Light_ and _Kubetail Desktop Dark_ mirror `src/themes/desktop.css`**: its `:root` and `.dark` blocks, with each color's Figma hex in a comment. Their `font/sans` and `font/mono` (Roboto Flex, Roboto Mono) have no counterpart in the file: the app sets its fonts, as the README shows.
 - **No `Theme` variable carries alpha.** A translucent color in the code is a paint at reduced opacity; see [Translucent colors](#translucent-colors).
 - **A color changed in `src/index.css` is changed by hand** in the matching mode.
-- **`color/success`, `color/warning` and `color/info` hold `src/themes/desktop.css`'s values in every mode.** `src/index.css` maps them to Tailwind colors but its `:root` and `.dark` don't define them, so _Light_, _Dark_ and the Kstack modes borrow the desktop theme's.
-- **`tint/<tone>/fill` and `tint/<tone>/border` mirror the CSS variables `--<tone>-fill` and `--<tone>-border`.** See [Tints](#tints).
+- **The status colors are scales generated from one seed per tone and mode.** See [Status scales](#status-scales).
 
 ## Translucent colors
 
@@ -42,15 +41,14 @@ Back to code:
 
 The plugin API reports a bound variable's own alpha as the paint's opacity. Read the variable's value to tell the two apart: since no `Theme` variable carries alpha, opacity on a paint bound to one is the `/NN`.
 
-## Tints
+## Status scales
 
-- **A tint is an opaque, paler or darker version of a status tone**, for a badge's fill and border. Each mode sets its own, so a tint is a variable, not a solid paint.
-- **The code defines them as CSS variables in each theme's `:root` and `.dark`:** `--<tone>-fill`, `--<tone>-fill-hover` and `--<tone>-border`, for `destructive`, `success`, `warning` and `info`. Each is `oklch(from var(--<tone>) L calc(c * K) h)`: a fixed lightness and a share of the tone's chroma, with the tone's hue.
-- **`src/index.css` defines only the destructive tints,** since its `:root` and `.dark` define no other status tone. As with `color/success`, the `success`, `warning` and `info` tints in _Light_, _Dark_ and the Kstack modes hold the desktop theme's values.
-- **`Theme` mirrors them as `tint/<tone>/fill` and `tint/<tone>/border`.** Each mode holds the hex the CSS variable renders to in that mode. `src/themes/desktop.css` gives each light tint's hex in a comment.
-- **Their WEB code syntax is the class that reads the CSS variable,** such as `bg-(--info-fill)` or `border-(--info-border)`. The badge uses no `dark:` class for them: the variable changes with the mode.
-- **A tint is recomputed by hand** when its tone or its `L` and `K` change: render the CSS variable in the mode and convert it to hex. A tint near the edge of sRGB takes a smaller `K` instead of being clipped, as the light destructive and info tints do; the comment in `src/themes/desktop.css` says so.
-- **A new role gets its own variable on both sides,** such as `tint/<tone>/hover` for `--<tone>-fill-hover`. The library doesn't draw hover yet.
+- **`destructive`, `success`, `warning` and `info` each have a Tailwind-style scale per mode**, `--<tone>-50` to `--<tone>-950`, defined in each theme's `:root` from a light seed and in its `.dark` from a dark seed. Both run from pale (50) to deep (950), so a step's color differs between modes.
+- **`scripts/gen-status-scales.ts` writes them from those seeds** (`pnpm gen:status-scales`), between `@generated status-scales` comments, and gives each step's hex in a comment. Don't edit those lines by hand: change the seed in the script and run it. `pnpm lint` fails if a block is out of date.
+- **The seed is one of the steps:** the step from 300 to 800 whose lightness is closest to it, and `--<tone>` points at it in that mode. The other steps have a fixed lightness and share of the seed's chroma, so 50, 100 and 200 (light) and 900 and 950 (dark) are the Kubetail Desktop badge tints: fill, hover and border; border and fill.
+- **`src/index.css` and `src/themes/desktop.css` use the same `success`, `warning` and `info` seeds** (the desktop design's); only `destructive` differs. The default theme's destructive has the same seed in both modes.
+- **`Theme` mirrors each step as `<tone>/<step>`**, such as `success/50`, with the `:root` hex in light modes and the `.dark` hex in dark modes, and `color/<tone>` per mode as the step `--<tone>` points at. When a seed changes, copy the new hex values from the comments.
+- **The badge reads steps through Tailwind classes:** `bg-<tone>-50 border-<tone>-200` in light mode and `dark:bg-<tone>-950 dark:border-<tone>-900` in dark mode. A link badge underlines on hover in both modes.
 
 ## Icons
 

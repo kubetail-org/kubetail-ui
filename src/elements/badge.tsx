@@ -12,12 +12,12 @@ const badgeVariants = cva(
         default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
         secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
         destructive:
-          'border-(--destructive-border) bg-(--destructive-fill) text-destructive focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-(--destructive-fill-hover)',
+          'border-destructive-200 bg-destructive-50 text-destructive focus-visible:ring-destructive/20 dark:border-destructive-900 dark:bg-destructive-950 dark:focus-visible:ring-destructive/40 [a]:hover:underline',
         success:
-          'border-(--success-border) bg-(--success-fill) text-success focus-visible:ring-success/20 dark:focus-visible:ring-success/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-(--success-fill-hover)',
+          'border-success-200 bg-success-50 text-success focus-visible:ring-success/20 dark:border-success-900 dark:bg-success-950 dark:focus-visible:ring-success/40 [a]:hover:underline',
         warning:
-          'border-(--warning-border) bg-(--warning-fill) text-warning focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-(--warning-fill-hover)',
-        info: 'border-(--info-border) bg-(--info-fill) text-info focus-visible:ring-info/20 dark:focus-visible:ring-info/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-(--info-fill-hover)',
+          'border-warning-200 bg-warning-50 text-warning focus-visible:ring-warning/20 dark:border-warning-900 dark:bg-warning-950 dark:focus-visible:ring-warning/40 [a]:hover:underline',
+        info: 'border-info-200 bg-info-50 text-info focus-visible:ring-info/20 dark:border-info-900 dark:bg-info-950 dark:focus-visible:ring-info/40 [a]:hover:underline',
         outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
         ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',
         link: 'text-primary underline-offset-4 hover:underline',

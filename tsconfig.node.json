@@ -24,6 +24,7 @@
   },
   "include": [
     "eslint.config.ts",
+    "scripts/*.ts",
     "vite.config.ts",
     "vitest.setup.ts"
   ]

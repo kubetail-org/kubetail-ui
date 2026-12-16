@@ -11,6 +11,7 @@ pnpm build              # TypeScript check + Vite build
 pnpm lint               # oxlint + oxfmt check (zero warnings policy)
 pnpm format             # Format with oxfmt
 pnpm test               # Vitest tests
+pnpm gen:status-scales  # Regenerate status color scales from their seeds
 ```
 
 After every set of changes to TypeScript files, run `pnpm format` and `pnpm lint`.
@@ -31,6 +32,7 @@ When running inside an `sbx` Linux sandbox with the repo mounted from a macOS ho
 - Use `cva` for variant-based styling, `cn()` for conditional class merging
 - Support polymorphic rendering via Base UI's `render` prop
 - Include `data-slot` attributes for styling composition
+- Status colors come in scales, `<tone>-50` to `<tone>-950` for `destructive`, `success`, `warning` and `info`. `scripts/gen-status-scales.ts` generates each mode's scale from one seed per tone; edit the seeds, never the generated lines. → [ADR: generate-status-color-scales-from-a-seed-per-mode](docs/adr/2026-12-16-generate-status-color-scales-from-a-seed-per-mode.md)
 
 ## Figma
 

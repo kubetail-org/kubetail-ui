@@ -2,7 +2,7 @@
 title: Tint status colors by mixing with the background
 date: 2026-12-14
 scope: styling
-status: Accepted
+status: Superseded by [generate-status-color-scales-from-a-seed-per-mode](2026-12-16-generate-status-color-scales-from-a-seed-per-mode.md)
 ---
 
 # Tint status colors by mixing with the background

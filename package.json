@@ -42,8 +42,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && tsc -p tsconfig.build.json",
-    "lint": "oxlint && oxfmt --check \"src/**/*.{ts,tsx,css}\" \".storybook/*.ts\" \"./*.{ts,css}\" .oxlintrc.json .oxfmtrc.json \"docs/**/*.md\"",
-    "format": "oxfmt \"src/**/*.{ts,tsx,css}\" \".storybook/*.ts\" \"./*.{ts,css}\" .oxlintrc.json .oxfmtrc.json \"docs/**/*.md\"",
+    "lint": "oxlint && node scripts/gen-status-scales.ts --check && oxfmt --check \"src/**/*.{ts,tsx,css}\" \"scripts/*.ts\" \".storybook/*.ts\" \"./*.{ts,css}\" .oxlintrc.json .oxfmtrc.json \"docs/**/*.md\"",
+    "format": "oxfmt \"src/**/*.{ts,tsx,css}\" \"scripts/*.ts\" \".storybook/*.ts\" \"./*.{ts,css}\" .oxlintrc.json .oxfmtrc.json \"docs/**/*.md\"",
+    "gen:status-scales": "node scripts/gen-status-scales.ts",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "test": "vitest",
