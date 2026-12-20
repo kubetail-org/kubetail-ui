@@ -178,6 +178,7 @@ overrides:
   postcss: ^8.5.23
   picomatch: ^4.0.4
   rollup: ^4.59.0
+  semver@7: ^7.8.6
   source-map-js: ^1.2.2
   undici: ^7.30.1
   zod: ^4.6.6
@@ -2790,11 +2791,6 @@ packages:
     resolution: {integrity: sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==}
     hasBin: true
 
-  semver@7.7.4:
-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -3501,7 +3497,7 @@ snapshots:
       diff: 8.0.4
       minimatch: 3.1.5
       resolve: 1.22.14
-      semver: 7.7.4
+      semver: 7.8.6
       source-map: 0.6.1
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -3954,7 +3950,7 @@ snapshots:
       import-lazy: 4.0.0
       jju: 1.4.0
       resolve: 1.22.14
-      semver: 7.7.4
+      semver: 7.8.6
     optionalDependencies:
       '@types/node': 26.6.11
 
@@ -5241,8 +5237,6 @@ snapshots:
   semver@5.7.3: {}
 
   semver@6.3.2: {}
-
-  semver@7.7.4: {}
 
   semver@7.8.6: {}
 
