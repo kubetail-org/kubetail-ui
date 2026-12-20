@@ -42,8 +42,8 @@ const THEMES: { file: string; seeds: Seeds }[] = [
     file: 'src/themes/desktop.css',
     seeds: {
       destructive: { light: '#c62828', dark: '#f87171' },
-      success: { light: '#00811f', dark: '#57d362' },
-      warning: { light: '#926700', dark: '#fbbf24' },
+      success: { light: '#009b29', dark: '#57d362' },
+      warning: { light: '#eab308', dark: '#fbbf24' },
       info: { light: '#1d4ed8', dark: '#60a5fa' },
     },
   },
@@ -69,6 +69,15 @@ const CHROMA = [0.18, 0.3, 0.45, 0.7, 0.9, 1, 1, 1, 0.7, 0.4, 0.22];
 const SEED_STEPS = [3, 8];
 
 const MARKER = '@generated status-scales';
+
+/**
+ * The step a badge's text takes where it isn't the seed, as in `src/elements/badge.tsx`: a light
+ * warning or success seed is the bright dot color, too light for text.
+ */
+const BADGE_TEXT: Partial<Record<Tone, { light?: number; dark?: number }>> = {
+  success: { light: 700 },
+  warning: { light: 700 },
+};
 
 // Color math (https://bottosson.github.io/posts/oklab/)
 
@@ -187,7 +196,8 @@ function blocks(seeds: Seeds) {
       const k = seedIndex(seed);
       lines.push(`--${tone}: var(--${tone}-${STEPS[k]}); /* ${toHex(seed)} */`);
       steps.forEach((color, i) => lines.push(`--${tone}-${STEPS[i]}: ${css(color)}; /* ${toHex(color)} */`));
-      ratios.push(`${mode} ${STEPS[k]} on ${STEPS[fill]}: ${contrast(steps[k], steps[fill]).toFixed(2)}:1`);
+      const text = STEPS.indexOf(BADGE_TEXT[tone]?.[mode] ?? STEPS[k]);
+      ratios.push(`${mode} ${STEPS[text]} on ${STEPS[fill]}: ${contrast(steps[text], steps[fill]).toFixed(2)}:1`);
     }
     theme.push(...STEPS.map((step) => `--color-${tone}-${step}: var(--${tone}-${step});`));
     const low = ratios.some((r) => Number(r.split(': ')[1].split(':')[0]) < 4.5);
