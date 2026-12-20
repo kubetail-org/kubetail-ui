@@ -92,7 +92,7 @@
     "@types/rollup-plugin-auto-external": "^2.0.5",
     "@vitejs/plugin-react": "^6.2.1",
     "@vueless/storybook-dark-mode": "^10.0.8",
-    "glob": "^14.0.4",
+    "glob": "^15.0.3",
     "jsdom": "^31.0.0",
     "lucide-react": "^1.70.0",
     "oxfmt": "^0.82.0",
