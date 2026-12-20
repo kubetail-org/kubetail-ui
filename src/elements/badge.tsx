@@ -12,12 +12,12 @@ const badgeVariants = cva(
         default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
         secondary: 'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
         destructive:
-          'border-tint-destructive/30 bg-tint-destructive/8 text-destructive focus-visible:ring-destructive/20 dark:border-tint-destructive/35 dark:bg-tint-destructive/20 dark:focus-visible:ring-destructive/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-tint-destructive/24',
+          'border-destructive-200 bg-destructive-50 text-destructive focus-visible:ring-destructive/20 dark:border-destructive-900 dark:bg-destructive-950 dark:focus-visible:ring-destructive/40 [a]:hover:underline',
         success:
-          'border-tint-success/30 bg-tint-success/8 text-success focus-visible:ring-success/20 dark:border-tint-success/35 dark:bg-tint-success/20 dark:focus-visible:ring-success/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-tint-success/24',
+          'border-success-200 bg-success-50 text-success-700 focus-visible:ring-success/20 dark:border-success-900 dark:bg-success-950 dark:text-success dark:focus-visible:ring-success/40 [a]:hover:underline',
         warning:
-          'border-tint-warning/30 bg-tint-warning/8 text-warning focus-visible:ring-warning/20 dark:border-tint-warning/35 dark:bg-tint-warning/20 dark:focus-visible:ring-warning/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-tint-warning/24',
-        info: 'border-tint-info/30 bg-tint-info/8 text-info focus-visible:ring-info/20 dark:border-tint-info/35 dark:bg-tint-info/20 dark:focus-visible:ring-info/40 not-dark:[a]:hover:underline dark:[a]:hover:bg-tint-info/24',
+          'border-warning-200 bg-warning-50 text-warning-700 focus-visible:ring-warning/20 dark:border-warning-900 dark:bg-warning-950 dark:text-warning dark:focus-visible:ring-warning/40 [a]:hover:underline',
+        info: 'border-info-200 bg-info-50 text-info focus-visible:ring-info/20 dark:border-info-900 dark:bg-info-950 dark:focus-visible:ring-info/40 [a]:hover:underline',
         outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
         ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',
         link: 'text-primary underline-offset-4 hover:underline',
