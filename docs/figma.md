@@ -49,10 +49,14 @@ The plugin API reports a bound variable's own alpha as the paint's opacity. Read
 - **`src/index.css` and `src/themes/desktop.css` use the same `success`, `warning` and `info` seeds** (the desktop design's); only `destructive` differs. The default theme's destructive has the same seed in both modes.
 - **`Theme` mirrors each step as `<tone>/<step>`**, such as `success/50`, with the `:root` hex in light modes and the `.dark` hex in dark modes, and `color/<tone>` per mode as the step `--<tone>` points at. When a seed changes, copy the new hex values from the comments.
 - **The badge reads steps through Tailwind classes:** `bg-<tone>-50 border-<tone>-200` in light mode and `dark:bg-<tone>-950 dark:border-<tone>-900` in dark mode. A link badge underlines on hover in both modes.
+- **The Figma badge binds `badge/<tone>/fill`, `badge/<tone>/border` and `badge/<tone>/text`**, since one paint can't switch steps between modes. Each aliases the step the badge uses in that mode (fill 50 or 950, border 200 or 900; success and warning text 700 in light modes and the seed in dark ones), and its WEB code syntax is the classes, such as `bg-success-50 dark:bg-success-950`. They are the only `Theme` variables without a CSS variable.
+- **The Kstack modes' scales come from the same script's math, seeded with the status colors those modes already had.**
 
 ## Icons
 
-**The library's icons are Lucide**, synced from the `lucide-react` version in `pnpm-lock.yaml` (1.70.0). An icon's description names that version instead of a source file. When the lockfile moves to a new version, the icons are re-synced from it.
+**The library's icons are Lucide**, synced from the `lucide-react` version in `pnpm-lock.yaml` (1.89.0). An icon's description names that version instead of a source file. When the lockfile moves to a new version, the icons are re-synced from it: each icon's geometry is replaced inside its existing vector, so instances keep their overrides.
+
+The icons Lucide has dropped (brand icons such as `github` and `slack`, `fingerprint`, `rail-symbol`) stay in the library as they were, and so do the kit's extras (`star-filled`, `Ellipsis`, logos).
 
 ## Descriptions
 
