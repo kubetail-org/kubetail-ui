@@ -3,6 +3,7 @@ title: Generate status color scales from a seed per mode
 date: 2026-12-16
 scope: styling
 status: Accepted
+amended_by: 2026-12-29-let-a-theme-point-a-status-color-at-another-step.md
 ---
 
 # Generate status color scales from a seed per mode

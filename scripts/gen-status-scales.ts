@@ -8,7 +8,7 @@
  * To change a tone, edit its seed below and run the script. Each mode has a scale of its own: the
  * light seed's in `:root` and the dark seed's in `.dark`, both running from pale (50) to deep (950).
  * The seed becomes the step from 300 to 800 whose lightness is closest to it, and `--<tone>` points
- * at that step. Every other step has a fixed lightness and a fixed share of the seed's chroma, with
+ * at that step unless the theme's `steps` names another one. Every other step has a fixed lightness and a fixed share of the seed's chroma, with
  * the seed's hue, so the badge tints (50, 100 and 200 in light mode, 900 and 950 in dark mode) have
  * the same lightness in every tone. A step whose chroma sRGB can't hold gets the most it can.
  *
@@ -26,9 +26,12 @@ type Oklch = { l: number; c: number; h: number };
 const TONES: Tone[] = ['destructive', 'success', 'warning', 'info'];
 
 type Seeds = Record<Tone, { light: string; dark: string }>;
+type Steps = Partial<Record<Tone, { light?: number; dark?: number }>>;
 
-/** Seeds, as `oklch(L C H)` or `#rrggbb`. */
-const THEMES: { file: string; seeds: Seeds }[] = [
+/**
+ * Seeds, as `oklch(L C H)` or `#rrggbb`, and the steps `--<tone>` points at where it isn't the seed.
+ */
+const THEMES: { file: string; seeds: Seeds; steps?: Steps }[] = [
   {
     file: 'src/index.css',
     seeds: {
@@ -46,6 +49,8 @@ const THEMES: { file: string; seeds: Seeds }[] = [
       warning: { light: '#eab308', dark: '#fbbf24' },
       info: { light: '#1d4ed8', dark: '#60a5fa' },
     },
+    // A darker destructive in dark mode, so its white foreground reads.
+    steps: { destructive: { dark: 600 } },
   },
 ];
 
@@ -179,7 +184,7 @@ function scale(seed: Oklch): Oklch[] {
 const num = (x: number) => String(Number(x.toFixed(4)));
 const css = ({ l, c, h }: Oklch) => `oklch(${num(l)} ${num(c)} ${num(h)})`;
 
-function blocks(seeds: Seeds) {
+function blocks(seeds: Seeds, toneSteps: Steps = {}) {
   const light: string[] = [];
   const dark: string[] = [];
   const theme: string[] = [];
@@ -193,8 +198,9 @@ function blocks(seeds: Seeds) {
     ] as const) {
       const seed = parseColor(seeds[tone][mode]);
       const steps = scale(seed);
-      const k = seedIndex(seed);
-      lines.push(`--${tone}: var(--${tone}-${STEPS[k]}); /* ${toHex(seed)} */`);
+      const k = STEPS.indexOf(toneSteps[tone]?.[mode] ?? STEPS[seedIndex(seed)]);
+      if (k < 0) throw new Error(`${tone} ${mode}: unknown step ${toneSteps[tone]?.[mode]}`);
+      lines.push(`--${tone}: var(--${tone}-${STEPS[k]}); /* ${toHex(steps[k])} */`);
       steps.forEach((color, i) => lines.push(`--${tone}-${STEPS[i]}: ${css(color)}; /* ${toHex(color)} */`));
       const text = STEPS.indexOf(BADGE_TEXT[tone]?.[mode] ?? STEPS[k]);
       ratios.push(`${mode} ${STEPS[text]} on ${STEPS[fill]}: ${contrast(steps[text], steps[fill]).toFixed(2)}:1`);
@@ -224,10 +230,10 @@ const check = process.argv.includes('--check');
 const root = path.resolve(import.meta.dirname, '..');
 let stale = false;
 
-for (const { file, seeds } of THEMES) {
+for (const { file, seeds, steps } of THEMES) {
   const target = path.join(root, file);
   const before = readFileSync(target, 'utf8');
-  const { blocks: generated, report } = blocks(seeds);
+  const { blocks: generated, report } = blocks(seeds, steps);
   let after = before;
   for (const [name, lines] of Object.entries(generated)) after = replaceBlock(after, file, name, lines);
   if (after === before) {

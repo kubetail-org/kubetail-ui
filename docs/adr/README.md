@@ -70,3 +70,4 @@ Add a row to the index below in the same commit.
 | 2026-12-12 | [Ship themes as opt-in CSS overrides](2026-12-12-ship-themes-as-opt-in-css-overrides.md)                             | styling | Accepted   |
 | 2026-12-14 | [Tint status colors by mixing with the background](2026-12-14-tint-status-colors-by-mixing-with-the-background.md)   | styling | Superseded |
 | 2026-12-16 | [Generate status color scales from a seed per mode](2026-12-16-generate-status-color-scales-from-a-seed-per-mode.md) | styling | Accepted   |
+| 2026-12-29 | [Let a theme point a status color at another step](2026-12-29-let-a-theme-point-a-status-color-at-another-step.md)   | styling | Accepted   |
