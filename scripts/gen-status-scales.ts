@@ -41,7 +41,7 @@ const THEMES: { file: string; seeds: Seeds }[] = [
   {
     file: 'src/themes/desktop.css',
     seeds: {
-      destructive: { light: '#c62828', dark: '#f87171' },
+      destructive: { light: '#c62828', dark: 'oklch(0.562 0.1661 22.2162)' },
       success: { light: '#009b29', dark: '#57d362' },
       warning: { light: '#eab308', dark: '#fbbf24' },
       info: { light: '#1d4ed8', dark: '#60a5fa' },
