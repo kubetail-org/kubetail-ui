@@ -49,6 +49,7 @@ exports[`Tabs > TabsList > renders with default classes 1`] = `
     <div
       class="group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none bg-muted"
       data-activation-direction="none"
+      data-base-ui-composite-root=""
       data-orientation="horizontal"
       data-slot="tabs-list"
       data-variant="default"
@@ -70,6 +71,7 @@ exports[`Tabs > TabsTrigger > renders with default classes 1`] = `
     <div
       class="group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none bg-muted"
       data-activation-direction="none"
+      data-base-ui-composite-root=""
       data-orientation="horizontal"
       data-slot="tabs-list"
       data-variant="default"
